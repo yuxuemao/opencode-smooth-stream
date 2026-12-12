@@ -1,0 +1,26 @@
+# Publishes the package with npm trusted publishing (OIDC), no token needed.
+# Configure it once on npm: package Settings -> Trusted publishing -> add
+# repository `yuxuemao/opencode-smooth-stream`, workflow `publish.yml`.
+name: Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm publish --access public --provenance
