@@ -1,0 +1,51 @@
+{
+  "name": "opencode-smooth-stream",
+  "version": "1.0.0",
+  "description": "Smooth OpenCode streaming output: re-slice bursty SSE deltas and release them at a steady cadence.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "streaming",
+    "sse",
+    "smooth",
+    "smooth-streaming",
+    "delta",
+    "tui",
+    "llm"
+  ],
+  "author": "yuxuemao",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuxuemao/opencode-smooth-stream.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yuxuemao/opencode-smooth-stream/issues"
+  },
+  "homepage": "https://github.com/yuxuemao/opencode-smooth-stream#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/*.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}

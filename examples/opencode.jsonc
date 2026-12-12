@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "opencode-smooth-stream",
+      "options": {
+        // Provider to pace. Use "" to apply to every provider.
+        "providerID": "openai",
+        // Backlog is spread over this window (ms). Larger = smoother, more delay.
+        "drainMs": 240,
+        // Compaction summaries are not batched by the core; pace them separately.
+        "compactionTickMs": 50,
+        // Append a summary line per paced response.
+        "debug": false
+      }
+    }
+  ]
+}
