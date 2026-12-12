@@ -1,7 +1,7 @@
 /**
  * Pacing core for the smooth-stream plugin.
  *
- * Upstream (openai / gateway) delivers reasoning in ~300ms bursts of
+ * Upstream gateways often deliver reasoning in ~300ms bursts of
  * 150-250 characters. OpenCode re-batches text deltas at 100ms before they
  * reach the TUI, so a burst lands as one huge jump. This module re-slices a
  * single SSE event into small frames and releases them at a fixed tick, which

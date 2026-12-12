@@ -17,7 +17,7 @@ test("resolves the documented defaults", () => {
   withoutDebugEnv(() => {
     const options = resolveOptions(undefined)
     assert.equal(options.enabled, true)
-    assert.equal(options.providerID, "openai")
+    assert.equal(options.providerID, "")
     assert.equal(options.tickMs, 20)
     assert.equal(options.drainMs, 240)
     assert.equal(options.compactionTickMs, 50)
@@ -58,7 +58,7 @@ test("honours enabled, provider scope and the debug environment flag", () => {
   assert.equal(resolveOptions({ enabled: false }).enabled, false)
   assert.equal(resolveOptions({ enabled: "no" }).enabled, true, "only a literal false disables")
   assert.equal(resolveOptions({ providerID: "" }).providerID, "", "empty string means every provider")
-  assert.equal(resolveOptions({ providerID: 42 }).providerID, "openai")
+  assert.equal(resolveOptions({ providerID: 42 }).providerID, "")
 
   process.env.SMOOTH_STREAM_DEBUG = "1"
   try {

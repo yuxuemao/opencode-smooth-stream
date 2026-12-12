@@ -1,6 +1,6 @@
 {
   "name": "opencode-smooth-stream",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Smooth OpenCode streaming output: re-slice bursty SSE deltas and release them at a steady cadence.",
   "type": "module",
   "exports": {

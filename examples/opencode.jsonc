@@ -5,7 +5,7 @@
       "package": "opencode-smooth-stream",
       "options": {
         // Provider to pace. Use "" to apply to every provider.
-        "providerID": "openai",
+        "providerID": "",
         // Backlog is spread over this window (ms). Larger = smoother, more delay.
         "drainMs": 240,
         // Compaction summaries are not batched by the core; pace them separately.

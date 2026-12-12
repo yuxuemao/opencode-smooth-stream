@@ -46,7 +46,8 @@ To pass options, configure the object form in `opencode.jsonc`:
     {
       "package": "opencode-smooth-stream",
       "options": {
-        "providerID": "openai",
+        // Pace every provider. Set a provider ID (e.g. "openai") to scope it.
+        "providerID": "",
         "drainMs": 240
       }
     }
@@ -65,7 +66,7 @@ when you keep a local checkout there.
 | Option | Default | Meaning |
 |---|---|---|
 | `enabled` | `true` | Set `false` to load the plugin as a no-op. |
-| `providerID` | `"openai"` | Provider the hook is scoped to. **Empty string = every provider.** |
+| `providerID` | `""` | Provider the hook is scoped to. Empty string = every provider; set it to pace only one provider. |
 | `tickMs` | `20` | Release cadence for primary turns. Lower = finer, more timer work. |
 | `drainMs` | `240` | Backlog is spread over this window. Larger = smoother, but the answer starts later (at most this much). |
 | `compactionTickMs` | `50` | Release cadence for compaction summaries. They are not batched by the core, so this is the actual client update interval; clamped to `[5, drainMs]`. |

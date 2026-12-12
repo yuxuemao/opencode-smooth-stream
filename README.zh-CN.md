@@ -42,7 +42,8 @@ opencode plugin add github:yuxuemao/opencode-smooth-stream
     {
       "package": "opencode-smooth-stream",
       "options": {
-        "providerID": "openai",
+        // 对所有 provider 生效。想只给某一个 provider 限速就填它的 ID（如 "openai"）。
+        "providerID": "",
         "drainMs": 240
       }
     }
@@ -61,7 +62,7 @@ opencode plugin add github:yuxuemao/opencode-smooth-stream
 | 选项 | 默认值 | 含义 |
 |---|---|---|
 | `enabled` | `true` | 设为 `false` 时插件只加载不做事。 |
-| `providerID` | `"openai"` | hook 作用的 provider。**空字符串 = 所有 provider。** |
+| `providerID` | `""` | hook 作用的 provider。空字符串 = 所有 provider；填具体 ID 则只给该 provider 限速。 |
 | `tickMs` | `20` | 主对话的放行间隔。越小越细，定时器开销越高。 |
 | `drainMs` | `240` | 积压摊到多长时间里放完。越大越平滑，但回答最多晚这么多秒开始。 |
 | `compactionTickMs` | `50` | 压缩摘要的放行间隔。它不经过核心批处理，所以这就是客户端实际更新间隔；夹在 `[5, drainMs]`。 |

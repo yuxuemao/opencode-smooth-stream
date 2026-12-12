@@ -1,6 +1,6 @@
 // Measures compaction summary streaming from the running OpenCode server.
 // Usage: node scripts/measure-compaction.mjs <label>
-// Env: SMOOTH_STREAM_DIR, SMOOTH_STREAM_MODEL (provider/model)
+// Env: SMOOTH_STREAM_MODEL (required, provider/model), SMOOTH_STREAM_DIR (optional)
 import { execFile, spawn } from "node:child_process"
 import { promisify } from "node:util"
 import fs from "node:fs"
@@ -8,7 +8,12 @@ import fs from "node:fs"
 const run = promisify(execFile)
 const label = process.argv[2] ?? "compaction"
 const DIRECTORY = process.env.SMOOTH_STREAM_DIR ?? process.cwd()
-const [PROVIDER_ID, MODEL_ID] = (process.env.SMOOTH_STREAM_MODEL ?? "openai/deepseek-v4.1-flash").split("/")
+const MODEL = process.env.SMOOTH_STREAM_MODEL
+if (!MODEL || !MODEL.includes("/")) {
+  console.error("Set SMOOTH_STREAM_MODEL=<providerID>/<modelID> before running this script.")
+  process.exit(2)
+}
+const [PROVIDER_ID, MODEL_ID] = MODEL.split("/")
 const RESULTS = new URL("./results/", import.meta.url)
 
 const api = async (...args) => {

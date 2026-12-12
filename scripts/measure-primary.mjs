@@ -1,13 +1,18 @@
 // Measures client-visible delta events from the running OpenCode server via the CLI.
 // Usage: node scripts/measure-primary.mjs <label>
-// Env: SMOOTH_STREAM_DIR, SMOOTH_STREAM_MODEL (provider/model)
+// Env: SMOOTH_STREAM_MODEL (required, provider/model), SMOOTH_STREAM_DIR (optional)
 import { execFile } from "node:child_process"
 import { promisify } from "node:util"
 
 const run = promisify(execFile)
 const label = process.argv[2] ?? "run"
 const DIRECTORY = process.env.SMOOTH_STREAM_DIR ?? process.cwd()
-const [PROVIDER_ID, MODEL_ID] = (process.env.SMOOTH_STREAM_MODEL ?? "openai/deepseek-v4.1-flash").split("/")
+const MODEL = process.env.SMOOTH_STREAM_MODEL
+if (!MODEL || !MODEL.includes("/")) {
+  console.error("Set SMOOTH_STREAM_MODEL=<providerID>/<modelID> before running this script.")
+  process.exit(2)
+}
+const [PROVIDER_ID, MODEL_ID] = MODEL.split("/")
 const RESULTS = new URL("./results/", import.meta.url)
 const PROMPT = "一个农夫有17只羊，除了9只以外全跑了，还剩几只？请先详细推理再回答。"
 

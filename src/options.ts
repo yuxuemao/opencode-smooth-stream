@@ -9,7 +9,7 @@ export interface Options extends PaceOptions {
   readonly enabled: boolean
   /**
    * Provider the hook is scoped to. Empty string means every provider.
-   * `openai` is the reference case this plugin was built for.
+   * Set this to the provider you want to pace, e.g. `"openai"`.
    */
   readonly providerID: string
   /**
@@ -40,7 +40,7 @@ export const resolveOptions = (raw: Record<string, unknown> | undefined): Option
   const drainMs = clampNumber(input.drainMs, 240, tickMs, 5_000)
   return {
     enabled: input.enabled !== false,
-    providerID: typeof input.providerID === "string" ? input.providerID : "openai",
+    providerID: typeof input.providerID === "string" ? input.providerID : "",
     tickMs,
     drainMs,
     // Compaction deltas are not batched by the core, so keep their update rate
