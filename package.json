@@ -38,7 +38,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/*.test.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/options.test.ts tests/pace.test.ts tests/replay.test.ts",
     "prepublishOnly": "npm run typecheck && npm test"
   },
   "dependencies": {
